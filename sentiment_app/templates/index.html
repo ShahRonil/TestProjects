@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentiment Analysis App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+    <div class="bg-white p-8 rounded-xl shadow-md max-w-2xl w-full">
+        <h1 class="text-3xl font-bold text-gray-800 mb-2 text-center">Sentiment Analysis Engine</h1>
+        <p class="text-gray-600 text-center mb-6">Enter your text below to analyze its tone, polarity, and subjectivity.</p>        
+        <form method="POST" class="space-y-4">
+            <textarea 
+                name="text" 
+                rows="5" 
+                class="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+                placeholder="Type or paste your text here..."
+                required>{{ user_text }}</textarea>            
+            <button 
+                type="submit" 
+                class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-4 rounded-lg transition shadow">
+                Analyze Sentiment
+            </button>
+        </form>
+        {% if sentiment %}
+        <div class="mt-8 pt-6 border-t border-gray-200">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">Analysis Results:</h2>            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="p-4 rounded-lg text-center font-medium 
+                    {% if sentiment == 'Positive' %} bg-green-100 text-green-800 
+                    {% elif sentiment == 'Negative' %} bg-red-100 text-red-800 
+                    {% else %} bg-gray-100 text-gray-800 {% endif %}">
+                    <span class="block text-sm uppercase tracking-wider text-gray-500 mb-1">Sentiment</span>
+                    <span class="text-lg font-bold">{{ sentiment }}</span>
+                </div>
+                <div class="bg-blue-50 p-4 rounded-lg text-center text-blue-800">
+                    <span class="block text-sm uppercase tracking-wider text-blue-500 mb-1">Polarity</span>
+                    <span class="text-lg font-bold">{{ polarity }}</span>
+                </div>
+                <div class="bg-purple-50 p-4 rounded-lg text-center text-purple-800">
+                    <span class="block text-sm uppercase tracking-wider text-purple-500 mb-1">Subjectivity</span>
+                    <span class="text-lg font-bold">{{ subjectivity }}</span>
+                </div>
+            </div>
+            <div class="mt-4 text-xs text-gray-500 space-y-1 bg-gray-50 p-3 rounded">
+                <p><strong>Polarity (-1.0 to 1.0):</strong> Scores > 0 are positive, < 0 are negative, and 0 is neutral.</p>
+                <p><strong>Subjectivity (0.0 to 1.0):</strong> 0.0 is highly objective (fact-based), 1.0 is highly subjective (opinion-based).</p>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
